@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
@@ -12,14 +12,8 @@ import SecondSlider from "./SecondSlider";
 gsap.registerPlugin(ScrollTrigger);
 
 const Ecosystem = () => {
-  const ecoref = useRef(null);
-
-  useEffect(() => {
-    const es = ecoref.current;
-  }, []);
-
-  const vidRef1 = useRef(null);
-  const vidRef2 = useRef(null);
+  const vidRef1 = useRef<HTMLVideoElement|null>(null);
+  const vidRef2 = useRef<HTMLVideoElement|null>(null);
 
   const [hoveredVid1, sethoveredVid1] = useState(false);
   const [hoveredVid2, sethoveredVid2] = useState(false);
@@ -29,14 +23,14 @@ const Ecosystem = () => {
   const handleMouseEnterVid1 = () => {
     sethoveredVid1(true);
     if (vidRef1.current) {
-      vidRef1.current.play();
+      vidRef1.current?.play();
     }
   };
 
   const handleMouseLeaveVid1 = () => {
     sethoveredVid1(false);
     if (vidRef1.current) {
-      vidRef1.current.pause();
+      vidRef1.current?.pause();
     }
   };
 
@@ -45,14 +39,14 @@ const Ecosystem = () => {
   const handleMouseEnterVid2 = () => {
     sethoveredVid2(true);
     if (vidRef2.current) {
-      vidRef2.current.play();
+      vidRef2.current?.play();
     }
   };
 
   const handleMouseLeaveVid2 = () => {
     sethoveredVid2(false);
     if (vidRef2.current) {
-      vidRef2.current.pause();
+      vidRef2.current?.pause();
     }
   };
 
@@ -84,9 +78,9 @@ const Ecosystem = () => {
             <h2 className="uppercase text-center text-[5.94vw] font-bold whitespace-nowrap flex">
               explore the ecosystem
             </h2>
-            <ul className="game-wrap flex flex-row gap-4 items-center">
+            <ul className="game-wrap flex flex-row gap-4 items-center justify-center">
               <li
-                className={`flex w-[27.34vw] shrink-0 relative h-full cursor-pointer rounded-3xl ${
+                className={`flex w-[27.34vw] h-full relative cursor-pointer rounded-3xl ${
                   hoveredVid1 && "border-white border-2"
                 }`}
                 onMouseEnter={handleMouseEnterVid1}
@@ -133,7 +127,7 @@ const Ecosystem = () => {
                   play now
                 </Link>
               </li>
-              <li className="flex flex-col h-full gap-[1.30vw]">
+              <li className="flex w-[37%] flex-col h-full gap-[1.30vw]">
                 <div
                   onMouseEnter={handleMouseEnterPic1}
                   onMouseLeave={handleMouseleavePic1}

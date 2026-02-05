@@ -10,15 +10,37 @@ import FirstSlider from "./FirstSlider";
 gsap.registerPlugin(ScrollTrigger);
 
 const Teams = () => {
-  const textRef = useRef(null);
+  const textRef = useRef<HTMLParagraphElement | null>(null);
   const text =
     "James Joonmo Kwon is a veteran entrepreneur with over 25 years of leadership in the global gaming industry. As the founder and CEO of Delabs Games, he is driving the next generation of gaming innovation, building on a legacy that includes serving as CEO of Nexon Mobile and founding Four Thirty Three Inc., one of the world's top mobile game publishers. His career highlights include launching blockbuster titles like Crazy Racing Kart Rider and pioneering the first mobile-PC cross-platform game for Maplestory. James brings a unique blend of academic insight and business acumen to the future of gaming.";
 
   useEffect(() => {
     const el = textRef.current;
+    if (!el) return;
     const chars = text.split("");
 
-    ScrollTrigger.create({
+    let intervalId: ReturnType<typeof setInterval> | null = null;
+
+    function startTyping() {
+      const currentEl = textRef.current;
+      if (!currentEl) return;
+      if (intervalId) clearInterval(intervalId);
+      currentEl.textContent = "";
+      let i = 0;
+      intervalId = setInterval(() => {
+        const elToUpdate = textRef.current;
+        if (!elToUpdate) return;
+        if (i < chars.length) {
+          elToUpdate.textContent += chars[i];
+          i++;
+        } else {
+          if (intervalId) clearInterval(intervalId);
+          intervalId = null;
+        }
+      }, 15);
+    }
+
+    const scrollTriggerInstance = ScrollTrigger.create({
       trigger: el,
       start: "top 80%",
       end: "bottom 20%",
@@ -28,18 +50,10 @@ const Teams = () => {
       onEnterBack: () => startTyping(),
     });
 
-    function startTyping() {
-      el.textContent = "";
-      let i = 0;
-      const interval = setInterval(() => {
-        if (i < chars.length) {
-          el.textContent += chars[i];
-          i++;
-        } else {
-          clearInterval(interval);
-        }
-      }, 15);
-    }
+    return () => {
+      scrollTriggerInstance.kill();
+      if (intervalId) clearInterval(intervalId);
+    };
   }, []);
 
   return (

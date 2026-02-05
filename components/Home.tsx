@@ -7,7 +7,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Nav from "./Nav";
 import NumberCounter from "./NumberCounter";
-import AOS from 'aos';
 import 'aos/dist/aos.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -66,16 +65,14 @@ const Home = () => {
 
 
 
-    const initAOS = async()=>{
-      await import('aos');
-      AOS.init({
+    import('aos').then((AOS: { default: { init: (opts: object) => void } }) => {
+      AOS.default.init({
         duration:1000,
         easing:'ease',
         once:true,
         anchorPlacement: "top-bottom",
       });
-    };
-    initAOS()
+    });
   }, []);
 
   return (
@@ -162,7 +159,7 @@ const Home = () => {
 
       <div
         ref={btnRef}
-        className={`mx-auto btn-box w-[16rem] fixed top-[65%] right-[41.5%]`}
+        className={`mx-auto btn-box w-[16rem] fixed top-[65%] right-[42.3%]`}
       >
         <Link
           href="#"

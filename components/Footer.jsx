@@ -1,3 +1,4 @@
+"use client";
 import Link from "next/link";
 import React, { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -90,13 +91,13 @@ const Footer = () => {
                   href="#"
                   className="text-[#bdc6db] text-[0.94vw] whitespace-nowrap hover:text-white hover:font-bold leading-6"
                 >
-                  Ragnorak Libre
+                  Ragnarok Libre
                 </Link>
                 <Link
                   href="#"
                   className="text-[#bdc6db] text-[0.94vw] whitespace-nowrap hover:text-white hover:font-bold leading-6"
                 >
-                  Rumble Raving Star
+                  Rumble Racing Star
                 </Link>
                 <Link
                   href="#"

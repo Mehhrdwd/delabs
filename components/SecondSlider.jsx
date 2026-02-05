@@ -101,7 +101,7 @@ const SecondSlider = () => {
               <p className="text-[0.68vw] text-[#868b98]">
                 Founder and CEO of Shake and Bake <br />
                 Advisor of Solana <br />
-                Fomer Advisor of SoftBank, TPG <br />
+                Former Advisor of SoftBank, TPG <br />
                 LP of a a16z, Pantera, and Galaxy Digital
               </p>
             </div>
@@ -209,7 +209,7 @@ const SecondSlider = () => {
               <p className="text-[0.68vw] text-[#868b98]">
                 Founder and CEO of Shake and Bake <br />
                 Advisor of Solana <br />
-                Fomer Advisor of SoftBank, TPG <br />
+                Former Advisor of SoftBank, TPG <br />
                 LP of a a16z, Pantera, and Galaxy Digital
               </p>
             </div>

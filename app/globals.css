@@ -1,17 +1,5 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -19,8 +7,599 @@
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+* {
+  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+  box-sizing: border-box;
 }
+
+/* [class^=word-] {
+  margin-right: 2rem;
+} */
+
+.black-filter {
+  filter: brightness(0) saturate(100%) invert(0%) sepia(100%) saturate(7485%)
+    hue-rotate(343deg) brightness(101%) contrast(103%);
+}
+
+.btn-box a:hover > img {
+  filter: brightness(0) saturate(100%) invert(0%) sepia(100%) saturate(7485%)
+    hue-rotate(343deg) brightness(101%) contrast(103%);
+}
+
+.btn-box {
+  transition: transform 0.1ms;
+}
+
+.nav-item-list {
+  position: relative;
+}
+
+.nav {
+  transition: all 0.6s;
+}
+
+.nav-item-list .item-link {
+  border: 1px solid transparent;
+  display: block;
+  line-height: 150%;
+}
+
+.nav-item-list:hover .item-link {
+  color: #fff;
+  font-weight: 600;
+  background-image: linear-gradient(#1d1c1c, #1d1c1c),
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.5) 0%,
+      rgba(255, 255, 255, 0.2) 100%
+    );
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.bg-dp {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.bg-dp::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+  -webkit-mask-composite: xor !important;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  padding: 1px;
+  z-index: -1;
+  -webkit-border-radius: 0.83vw;
+  border-radius: 0.83vw;
+}
+
+.bg-dp::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(40px);
+  z-index: -1;
+}
+
+.bg-dp li a:hover > i {
+  filter: brightness(0) saturate(100%) invert(95%) sepia(87%) saturate(0%)
+    hue-rotate(344deg) brightness(107%) contrast(100%);
+}
+
+.icon {
+  background-size: cover !important;
+  width: 0.83vw;
+  height: 0.83vw;
+  display: inline-flex;
+}
+
+.icon-1 {
+  background: url(../public/images/icons/ico-ap-grey1.svg) 0 0 no-repeat;
+}
+
+.icon-2 {
+  background: url(../public/images/icons/ico-libre-grey1.svg) 0 0 no-repeat;
+}
+
+.icon-x {
+  background: url(../public/images/icons/X.svg) 0 0 no-repeat;
+}
+
+.icon-discord {
+  background: url(../public/images/icons/discord.svg) 0 0 no-repeat;
+}
+
+.icon-telegram {
+  background: url(../public/images/icons/telegram.svg) 0 0 no-repeat;
+}
+
+.icon-substack {
+  background: url(../public/images/icons/substack.svg) 0 0 no-repeat;
+}
+
+.number-title {
+  text-align: center;
+  font-size: 0.94vw;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 5.57vw;
+  height: 2.24vw;
+  padding: 0 0.83vw;
+  line-height: 150%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid #fff;
+  border-radius: 1.25vw;
+}
+
+/* Ecossystem */
+
+.ecosystem-first {
+  background-color: #000;
+  border-top-right-radius: 4.17vw;
+  border-top-left-radius: 4.17vw;
+  color: white;
+  overflow: hidden !important;
+  width: 100%;
+  position: relative;
+  z-index: 3;
+}
+
+.ecosystem-first .cover::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4.32vw;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0.8) 50%,
+    rgba(255, 255, 255, 0.4) 100%
+  );
+  background-size: cover;
+  z-index: 1;
+  border-top-right-radius: 4.17vw;
+  border-top-left-radius: 4.17vw;
+}
+
+.ecosystem-first .cover::after {
+  content: "";
+  width: 100%;
+  height: 4.32vw;
+  position: absolute;
+  top: 3px;
+  left: 0;
+  z-index: 1;
+  background: #000;
+  background-size: cover;
+  border-top-right-radius: 4.17vw;
+  border-top-left-radius: 4.17vw;
+}
+.cover {
+  overflow: hidden;
+}
+.ecosystem-first .cover .cover-bg {
+  display: block;
+  position: absolute;
+  top: -2.19vw;
+  left: 0;
+  width: 100%;
+  height: 4.17vw;
+  border-radius: 100vw;
+  z-index: 2;
+  background: #bdc6db;
+  opacity: 0.5;
+  filter: blur(3.13vw);
+}
+
+.game-wrap {
+  transition: opacity 0.8s ease, visibility 0.8s ease !important;
+}
+
+.img-wrap {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  overflow: hidden;
+}
+
+.img-wrap::before {
+  content: "";
+  background: linear-gradient(0deg, #a30a0d 0%, rgba(163, 10, 13, 0) 100%);
+  width: 100%;
+  height: 9.48vw;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+.link-vid {
+  transition: opacity 0.3s linear;
+}
+
+.box-text {
+  position: absolute;
+  top: 16%;
+  left: 46vw;
+  transform: translateY(50%);
+  width: 27.34vw;
+  pointer-events: none;
+}
+
+.box-text .box-logo {
+  width: 11.56vw !important;
+  height: 6.25vw !important;
+  background-size: cover !important;
+}
+
+.ragnarok-img-wrap {
+  overflow: hidden !important;
+}
+
+.ragnarok-img-wrap::before {
+  content: "";
+  width: 100%;
+  height: 9.48vw;
+  background: linear-gradient(0deg, #00a3dd 0%, rgba(0, 163, 221, 0) 100%);
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+}
+
+.rog-text {
+  position: absolute;
+  top: 22%;
+  left: 13%;
+  transform: translateY(50%);
+  pointer-events: none;
+  width: 27.34vw;
+}
+
+.rog-text .rog-logo {
+  width: 10.52vw !important;
+  height: 7.4vw !important;
+  background-image: cover;
+}
+
+.racing-img-wrap::before {
+  content: "";
+  width: 100%;
+  height: 9.48vw;
+  background: linear-gradient(0deg, #ad0 0%, rgba(0, 163, 221, 0) 100%);
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+}
+
+.racing-text {
+  position: absolute;
+  top: 20%;
+  left: 12%;
+  transform: translateY(50%);
+  pointer-events: none;
+  width: 27.34vw;
+}
+
+.racing-text .racing-logo {
+  width: 13.18vw !important;
+  height: 6.67vw !important;
+  background-image: cover;
+}
+
+.img-giga-wrap::before {
+  content: "";
+  background: linear-gradient(0deg, #0016dd 0%, rgba(0, 22, 221, 0) 100%);
+  width: 100%;
+  height: 9.48vw;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+}
+
+.giga-text {
+  position: absolute;
+  width: 22.19vw;
+  right: 36%;
+  bottom: 15%;
+}
+
+.giga-logo .giga-logo {
+  width: 9.17vw !important;
+  height: 5.73vw !important;
+  background-image: cover;
+}
+
+/* ------TOKEN----- */
+
+.btn-link-token {
+  transition: all 0.3s linear;
+}
+
+/* ------TOKEN----- */
+
+/* ------PARTNERS----- */
+
+@keyframes left {
+  100% {
+    background-position-x: 188.13vw;
+    background-repeat: repeat-x;
+  }
+}
+
+@keyframes right {
+  100% {
+    background-position: -187.24vw;
+    background-repeat: repeat-x;
+  }
+}
+
+.partners-top {
+  background: url(../public/images/supports/img-partners-top-v2.png);
+  width: 100% !important;
+  height: 5.21vw !important;
+  background-size: cover;
+  white-space: nowrap;
+  animation: left 90s linear 0.5s infinite;
+}
+
+.partners-bottom {
+  background: url(../public/images/supports/img-partners-bottom-v2.png);
+  width: 100%;
+  height: 5.21vw;
+  background-size: cover;
+  white-space: nowrap;
+  animation: right 90s linear 0.5s infinite;
+}
+
+.partners-ul::before {
+  content: "";
+  position: absolute;
+  background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0) 100%);
+  left: 0;
+  top: 0;
+  width: 11.46vw;
+  height: 100%;
+  mix-blend-mode: multiply;
+}
+
+.partners-ul::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  background: linear-gradient(-90deg, #000 0%, rgba(0, 0, 0, 0) 100%);
+  width: 11.46vw;
+  height: 100%;
+  mix-blend-mode: multiply;
+}
+
+/* ------PARTNERS----- */
+
+/* ------MOVEMENT & TEAM----- */
+@keyframes rotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.bg-team {
+  position: absolute;
+  background: url(../public/images/bg/img-bg-team2.png);
+  top: 24.06vw;
+  left: 50%;
+  margin-left: -48.49vw;
+  width: 100vw;
+  height: 96.98vw;
+  background-size: cover;
+  animation: rotate 200s linear infinite forwards;
+  z-index: -1 !important;
+}
+
+.movement-item {
+  background: url(../public/images/movement/img-logo-ro-white.svg) 50% 0
+    no-repeat;
+  background-size: 6.94vw 5.17vw !important;
+}
+
+.movement-link {
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.4);
+  transition: all 0.3s linear;
+}
+.movement-link:hover {
+  background: white;
+  color: #000 !important;
+}
+
+.movement-link::before {
+  background: url(../public/images/movement/bg-link-bsx.svg);
+  content: "";
+  position: absolute;
+  top: -0.73vw;
+  left: 50%;
+  background-size: cover;
+  filter: blur(1.04vw);
+  width: 9.27vw;
+  height: 1.35vw;
+  transform: translateX(-50%);
+}
+
+.team-james::before {
+  content: "";
+  background: url(../public/images/bg/bg-team-james-v2.svg) 0 0 no-repeat;
+  position: absolute;
+  top: -5.47vw;
+  left: 2.08vw;
+  width: calc(100% - 4.16vw);
+  height: 10.26vw;
+  background-size: cover;
+  z-index: -1;
+  filter: blur(2.6vw);
+}
+/* ------MOVEMENT & TEAM----- */
+
+/* ------Sliders------*/
+
+.img-wrap-slider {
+  position: relative;
+  width: 100% !important;
+  height: 16.15vw !important;
+}
+
+.img-wrap-slider::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  height: 6.25vw;
+  background: linear-gradient(
+    180deg,
+    rgba(19, 19, 21, 0) 0%,
+    #131315 100%
+  ) !important;
+}
+
+.bg-bottom {
+  height: 6.25vw;
+  margin-top: auto;
+  padding: 1.04vw;
+  background: linear-gradient(0deg, #24152c 0%, #131315 100%);
+}
+
+.text-wrap-slider {
+  position: absolute;
+  bottom: 1.04vw;
+  left: 1.04vw;
+  width: calc(100% - 2.08vw);
+  height: auto;
+}
+
+.flickity-prev-next-button.previous {
+  left: 120px !important;
+}
+
+/* ------Sliders------*/
+
+/*--------ADVISOR-------*/
+
+.img-wrap-ad {
+  position: relative;
+  width: 100%;
+  height: 12.5vw;
+}
+
+.text-wrap-ad {
+  width: 100%;
+  height: 8.49vw;
+  padding: 0.83vw 0.63vw 1.25vw;
+  background: linear-gradient(
+    180deg,
+    rgba(45, 45, 78, 0.7) 57.26%,
+    rgba(45, 45, 77, 0.7) 100%
+  );
+}
+
+/*--------ADVISOR-------*/
+
+/*------FOOTER-------*/
+
+.footer {
+  background: #000 url(../public/images/bg/img-bg-contact.png) 0 0 no-repeat;
+  background-size: cover;
+  z-index: 1000;
+  position: relative;
+}
+
+.gray-email {
+  background: url(../public/images/footer/ico-mail-grey1.svg) 0 0 no-repeat;
+  background-size: cover;
+}
+
+.black-email {
+  background: url(../public/images/footer/ico-mail-black.svg) 0 0 no-repeat;
+  background-size: cover;
+}
+
+.gray-arrow {
+  background: url(../public/images/footer/ico-arrow-grey.svg) 0 0 no-repeat;
+  background-size: contain;
+}
+
+.black-arrow {
+  background: url(../public/images/footer/ico-arrow-black.svg) 0 0 no-repeat;
+  background-size: contain;
+}
+
+.btn-page-top {
+  position: absolute;
+  top: 0;
+  right: 12.5vw;
+  width: 3.33vw;
+  height: 3.33vw;
+  background: rgba(0, 0, 0, 0.6)
+    url(https://static.delabs.gg/delabshome/images/renewal/ico-arrow-grey.svg)
+    center no-repeat;
+  background-size: auto 1.67vw;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
+  cursor: pointer;
+}
+
+.btn-page-top:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(0, 0, 0, 0.6);
+}
+
+.footer-wrap {
+  position: relative;
+  width: 100%;
+  height: 4.58vw;
+  background: linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.7) 0%,
+      rgba(0, 0, 0, 0.7) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(45, 45, 78, 0.7) 0%,
+      rgba(38, 38, 55, 0.7) 100%
+    );
+}
+
+.footer-wrap::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0.1vw;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    #fff 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+/*------FOOTER-------*/
